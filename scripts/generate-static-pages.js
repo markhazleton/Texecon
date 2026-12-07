@@ -477,7 +477,7 @@ async function generateStaticPages() {
     const photoCollageDir = path.join(__dirname, '..', 'target', 'photo-collage');
     fs.mkdirSync(photoCollageDir, { recursive: true });
     const photoCollageRoot = `<div id="static-content" style="font-family:system-ui,sans-serif;color:#24334a;">` +
-      `<header style="background:#1e3a5f;color:#fff;padding:24px;"><a href="/" style="color:#fff;text-decoration:none;font-weight:700;">TexEcon</a></header>` +
+      `<header style="background:#1e3a5f;color:#fff;padding:24px;"><a href="${escapeHtmlAttr(withBasePath('/'))}" style="color:#fff;text-decoration:none;font-weight:700;">TexEcon</a></header>` +
       `<main style="max-width:900px;margin:auto;padding:56px 24px;line-height:1.7;">` +
       `<p style="color:#1e3a5f;font-weight:700;text-transform:uppercase;letter-spacing:.15em;">Collage Studio</p>` +
       `<h1>Turn a folder of photographs into a story worth watching.</h1>` +
