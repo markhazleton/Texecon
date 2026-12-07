@@ -27,7 +27,7 @@ export default defineConfig({
         statements: 20,
       },
     },
-    include: ["client/src/**/*.{test,spec}.{ts,tsx}"],
+    include: ["client/src/**/*.{test,spec}.{ts,tsx}", "scripts/**/*.test.js"],
     exclude: ["node_modules", "target", "dist"],
   },
   resolve: {
