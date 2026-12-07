@@ -130,6 +130,13 @@ jobs:
 
           echo "✅ All critical build artifacts present"
 
+      # Routes, sitemap, canonical/OG metadata, JSON-LD and internal links in target/.
+      # Uses SITE_BASE_URL and VITE_BASE_PATH from the base-path step above.
+      - name: Validate generated site
+        run: npm run validate:site
+        env:
+          CANONICAL_ORIGIN: https://${{ env.CUSTOM_DOMAIN }}
+
       - name: Build output summary
         shell: bash
         run: |

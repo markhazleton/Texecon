@@ -55,6 +55,7 @@ npm run format:check   # Prettier (npm run format to fix)
 npm run type-check     # TypeScript, strict mode
 npm run test:run       # Vitest, single run (npm test for watch mode)
 npm run test:coverage  # Vitest with coverage report
+npm run validate:site  # After npm run build: sitemap, canonical/OG tags, JSON-LD, internal links
 ```
 
 ### Individual build steps
