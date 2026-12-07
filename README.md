@@ -21,6 +21,55 @@ Texecon.com delivers expert analysis and commentary on the Texas economy, featur
 
 ## Development
 
+### Prerequisites
+
+- Node.js 22 or later (CI builds with Node 22)
+- npm (the committed `package-lock.json` is the source of truth; use `npm ci` for a clean install)
+
+### Common commands
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production (full pipeline; see Build Pipeline below)
+npm run build
+
+# Preview the production build locally
+npm run preview
+
+# Clean, build, and preview in one step
+npm run start
+```
+
+### Checks
+
+CI runs all of these on every pull request; run them before pushing:
+
+```bash
+npm run lint           # ESLint
+npm run format:check   # Prettier (npm run format to fix)
+npm run type-check     # TypeScript, strict mode
+npm run test:run       # Vitest, single run (npm test for watch mode)
+npm run test:coverage  # Vitest with coverage report
+```
+
+### Individual build steps
+
+```bash
+npm run clean                 # Remove previous build artifacts (target/)
+npm run fetch:content         # Fetch latest content from the WebSpark API
+npm run generate:sitemap      # Generate sitemap from the fetched content
+npm run generate:static-pages # Generate static HTML pages after vite build
+```
+
+`target/`, `client/public/sitemap.xml`, and the generated files in `client/src/data/` are
+committed. A local build rewrites them and adds new hashed bundles under `target/assets/`,
+so discard those changes unless you mean to commit a content refresh.
+
 ### Curated photo library
 
 The root `unique/` directory is the manually curated canonical photo library. No
@@ -33,38 +82,6 @@ npm run optimize:gallery
 
 The command reads `unique/` and updates only the generated files under
 `client/public/images/memorial/` and the gallery metadata under `client/src/data/`.
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Type check
-npm run type-check
-
-# Clean build artifacts
-npm run clean
-
-# Fetch latest content from API
-npm run fetch:content
-
-# Generate sitemap from API data
-npm run generate:sitemap
-
-# Build for production (full pipeline)
-npm run build
-
-# Generate static pages post-build
-npm run generate:static-pages
-
-# Start production preview server
-npm run start
-
-# Preview production build locally
-npm run preview
-```
 
 ## Build Pipeline
 
@@ -90,9 +107,11 @@ The deployment process:
 ## Technology Stack
 
 - **React 19** - Latest React with concurrent features
-- **TypeScript** - Type safety and enhanced developer experience
-- **Vite 7.1** - Fast build tool with advanced static generation
-- **Tailwind CSS 4.1** - Modern CSS framework with CSS-first configuration
+- **TypeScript 6** - Strict mode type checking (TypeScript 7 is on hold until typescript-eslint supports it)
+- **Vite 8** - Fast build tool with advanced static generation
+- **Tailwind CSS 4** - Modern CSS framework with CSS-first configuration
+- **Vitest 5 + Testing Library + jsdom** - Unit and component tests
+- **ESLint 10 + Prettier 3** - Linting and formatting
 - **Radix UI** - Accessible UI component primitives
 - **shadcn/ui** - Beautiful, customizable component library
 - **Lucide React** - Consistent icon library
@@ -102,7 +121,7 @@ The deployment process:
 
 Content is fetched from a headless CMS (WebSpark) during the build process. The system includes:
 
-- **API Integration**: Authenticated requests to WebSpark CMS
+- **API Integration**: Requests to the WebSpark CMS website endpoint
 - **Content Processing**: Transform raw API data into optimized structures
 - **Fallback System**: Graceful degradation to cached content
 - **Type Generation**: Automatic TypeScript interfaces from API responses
@@ -148,8 +167,8 @@ target/           # Built application (configurable via TARGET_DIR)
 
 ### Content API
 
-- **Endpoint**: WebSpark CMS API
-- **Authentication**: Bearer token authentication
+- **Endpoint**: WebSpark CMS API (`https://web.makeboldspark.com/api/WebCMS/websites/1`)
+- **Authentication**: None required; a bearer token is sent only when `WEBSPARK_API_TOKEN` is set
 - **Timeout**: 10-second request timeout
 - **Fallback**: Cached content with detailed error reporting
 
